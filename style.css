@@ -1,0 +1,913 @@
+
+/* =================================
+   TRUECOST - WEBSITE DESIGN
+================================= */
+
+:root {
+    --navy: #101C36;
+    --navy-light: #1D3153;
+    --gold: #C5A45B;
+    --cream: #F7F6F2;
+    --white: #FFFFFF;
+    --text: #273247;
+    --muted: #777F8C;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    line-height: 1.7;
+}
+
+/* NAVIGATION */
+
+.navbar {
+    height: 82px;
+    padding: 0 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--navy);
+}
+
+.logo {
+    color: white;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-decoration: none;
+}
+
+.logo span {
+    color: var(--gold);
+}
+
+.navbar nav {
+    display: flex;
+    gap: 30px;
+}
+
+.navbar nav a {
+    color: #E1E5EC;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.navbar nav a:hover {
+    color: var(--gold);
+}
+
+.nav-button {
+    color: var(--navy);
+    background: var(--gold);
+    padding: 10px 20px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+    border-radius: 4px;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 570px;
+    padding: 90px 10%;
+    background: var(--navy);
+    color: white;
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: center;
+    gap: 60px;
+}
+
+.eyebrow {
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(42px, 5vw, 66px);
+    line-height: 1.12;
+    margin-bottom: 25px;
+}
+
+.hero h1 span {
+    color: var(--gold);
+}
+
+.hero-description {
+    color: #D1D8E4;
+    max-width: 520px;
+    font-size: 15px;
+    margin-bottom: 32px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.primary-button,
+.secondary-button {
+    display: inline-block;
+    padding: 13px 22px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.primary-button {
+    background: var(--gold);
+    color: var(--navy);
+}
+
+.secondary-button {
+    border: 1px solid #75829A;
+    color: white;
+}
+
+.hero-note {
+    margin-top: 45px;
+    color: #AAB4C4;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+/* HERO VISUAL */
+
+.visual-card {
+    background: #1A2A48;
+    border: 1px solid #394965;
+    padding: 35px;
+    border-radius: 8px;
+}
+
+.card-label {
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+}
+
+.cost-example {
+    padding: 18px 0;
+    border-bottom: 1px solid #394965;
+    display: flex;
+    justify-content: space-between;
+    color: #E1E5EC;
+}
+
+.cost-example strong {
+    color: var(--gold);
+}
+
+.card-footer {
+    margin-top: 25px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--gold);
+}
+
+/* ABOUT */
+
+.about-section {
+    padding: 100px 15%;
+    text-align: center;
+    background: white;
+}
+
+.about-section h2,
+.city-section h2,
+.profile-section h2,
+.calculator-section h2 {
+    font-family: Georgia, serif;
+    font-size: 38px;
+    color: var(--navy);
+    line-height: 1.25;
+    margin-bottom: 25px;
+}
+
+.about-section > p:last-child,
+.profile-section > p:not(.eyebrow),
+.calculator-section > p:not(.eyebrow) {
+    max-width: 680px;
+    margin: auto;
+    color: var(--muted);
+}
+
+/* CITIES */
+
+.city-section {
+    padding: 90px 10%;
+    text-align: center;
+}
+
+.city-grid {
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.city-card {
+    min-height: 250px;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: end;
+    align-items: start;
+    text-align: left;
+    color: white;
+    border-radius: 6px;
+}
+
+.tokyo {
+    background: linear-gradient(135deg, #1D3153, #435A77);
+}
+
+.lagos {
+    background: linear-gradient(135deg, #182C35, #47645A);
+}
+
+.city-card p {
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.city-card h3 {
+    font-family: Georgia, serif;
+    font-size: 35px;
+}
+
+.city-card span {
+    font-size: 13px;
+}
+
+/* PROFILE */
+
+.profile-section {
+    padding: 90px 10%;
+    text-align: center;
+    background: white;
+}
+
+.profile-section .primary-button {
+    margin-top: 30px;
+}
+
+/* CALCULATOR */
+
+.calculator-section {
+    padding: 90px 10%;
+    text-align: center;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 45px 10%;
+    background: var(--navy);
+    color: #D1D8E4;
+    text-align: center;
+}
+
+footer .logo {
+    display: inline-block;
+    margin-bottom: 15px;
+}
+
+.footer-small {
+    margin-top: 15px;
+    font-size: 11px;
+    color: #AAB4C4;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 750px) {
+
+    .navbar {
+        height: auto;
+        padding: 20px 6%;
+        flex-wrap: wrap;
+        gap: 18px;
+    }
+
+    .navbar nav {
+        width: 100%;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .nav-button {
+        display: none;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        padding: 65px 7%;
+    }
+
+    .city-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-section h2,
+    .city-section h2,
+    .profile-section h2,
+    .calculator-section h2 {
+        font-size: 30px;
+    }
+
+}
+
+/* TRUECOST DISTRICT EXPLORER */
+
+.district-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  margin-top: 30px;
+}
+
+.district-card {
+  background: white;
+  border: 1px solid #e5e5e5;
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 4px 15px rgba(16, 28, 54, 0.05);
+}
+
+.district-card h3 {
+  color: #101C36;
+  font-size: 24px;
+  margin: 8px 0 3px;
+}
+
+.district-city {
+  color: #777F8C;
+  margin-bottom: 20px;
+}
+
+.district-cost {
+  background: #F7F6F2;
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 18px;
+}
+
+.district-cost span {
+  display: block;
+  color: #777F8C;
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+
+.district-cost strong {
+  color: #101C36;
+  font-size: 22px;
+}
+
+.district-details p {
+  font-size: 14px;
+  color: #273247;
+  margin: 9px 0;
+}
+
+.district-property {
+  color: #101C36;
+  font-weight: bold;
+  margin-top: 18px;
+}
+
+.district-note {
+  color: #777F8C;
+  font-size: 11px;
+  line-height: 1.5;
+  margin-top: 12px;
+}
+
+@media (max-width: 750px) {
+  .district-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* USER PROFILE */
+
+.profile-container {
+  max-width: 750px;
+  margin: 30px auto;
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  border: 1px solid #e5e5e5;
+  box-shadow: 0 4px 15px rgba(16, 28, 54, 0.05);
+}
+
+.form-group {
+  margin-bottom: 22px;
+}
+
+.form-group label {
+  display: block;
+  color: #101C36;
+  font-weight: bold;
+  margin-bottom: 9px;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #d5d8df;
+  border-radius: 7px;
+  background: white;
+  color: #273247;
+  font-size: 15px;
+  box-sizing: border-box;
+}
+
+.input-hint {
+  color: #777F8C;
+  font-size: 12px;
+  margin-top: 7px;
+}
+
+.primary-button {
+  background: #101C36;
+  color: white;
+  padding: 14px 22px;
+  border: none;
+  border-radius: 7px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.primary-button:hover {
+  background: #1D3153;
+}
+
+.recommendations {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid #e5e5e5;
+}
+
+.recommendations h3 {
+  color: #101C36;
+}
+
+.recommendation-card {
+  background: #F7F6F2;
+  border-left: 3px solid #C5A45B;
+  border-radius: 6px;
+  padding: 15px;
+  margin-top: 14px;
+}
+
+.recommendation-card h4 {
+  color: #101C36;
+  font-size: 18px;
+  margin: 0 0 10px;
+}
+
+.recommendation-card p {
+  color: #273247;
+  font-size: 14px;
+  margin: 7px 0;
+}
+
+/* INTERACTIVE MAP */
+
+.map-controls {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin: 25px 0 15px;
+  flex-wrap: wrap;
+}
+
+.map-controls label {
+  color: #101C36;
+  font-weight: bold;
+}
+
+.map-controls select {
+  padding: 11px 15px;
+  border: 1px solid #d5d8df;
+  border-radius: 7px;
+  background: white;
+  color: #273247;
+  font-size: 14px;
+}
+
+#truecost-map {
+  width: 100%;
+  height: 450px;
+  border-radius: 12px;
+  border: 1px solid #e5e5e5;
+  z-index: 1;
+}
+
+.map-note {
+  color: #777F8C;
+  font-size: 12px;
+  margin-top: 12px;
+}
+
+/* =================================
+   TRUECOST — COST CALCULATOR
+================================= */
+
+.calculator-container {
+  max-width: 850px;
+  margin: 35px auto;
+  padding: 35px;
+  background: #ffffff;
+  border: 1px solid #e5e2da;
+  border-radius: 16px;
+  box-shadow: 0 8px 30px rgba(16, 28, 54, 0.07);
+}
+
+.calculator-container label {
+  display: block;
+  margin-bottom: 10px;
+  color: #101c36;
+  font-weight: 600;
+}
+
+#calculator-district {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #d6d6d6;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #101c36;
+  font-size: 15px;
+  margin-bottom: 28px;
+}
+
+.cost-results {
+  color: #101c36;
+}
+
+.cost-results h3 {
+  font-size: 24px;
+  margin-bottom: 22px;
+}
+
+.cost-results h4 {
+  font-size: 17px;
+  margin: 28px 0 15px;
+  color: #101c36;
+}
+
+.cost-total {
+  background: #101c36;
+  color: #ffffff;
+  padding: 25px;
+  border-radius: 12px;
+  margin: 15px 0 25px;
+}
+
+.cost-total p {
+  color: #d8dce5;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.cost-total h2 {
+  color: #c5a45b;
+  font-size: 32px;
+  margin: 0;
+}
+
+.cost-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 15px 5px;
+  border-bottom: 1px solid #ececec;
+  font-size: 14px;
+}
+
+.cost-row span {
+  color: #626a78;
+}
+
+.cost-row strong {
+  color: #101c36;
+  text-align: right;
+}
+
+.cost-results hr {
+  border: none;
+  border-top: 1px solid #dedede;
+  margin: 28px 0;
+}
+
+.calculator-note {
+  background: #f7f5ef;
+  border-left: 4px solid #c5a45b;
+  padding: 16px;
+  border-radius: 5px;
+  color: #626a78;
+  font-size: 13px;
+  line-height: 1.7;
+  margin-top: 25px;
+}
+
+@media (max-width: 600px) {
+  .calculator-container {
+    padding: 20px;
+  }
+
+  .cost-total h2 {
+    font-size: 25px;
+  }
+
+  .cost-row {
+    font-size: 13px;
+  }
+}
+
+/* =================================
+   TRUECOST — COMPARISON DASHBOARD
+================================= */
+
+.comparison-container {
+  max-width: 950px;
+  margin: 35px auto;
+  padding: 35px;
+  background: #ffffff;
+  border: 1px solid #e5e2da;
+  border-radius: 16px;
+  box-shadow: 0 8px 30px rgba(16, 28, 54, 0.07);
+}
+
+.comparison-selectors {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  margin-bottom: 30px;
+}
+
+.comparison-selectors label {
+  display: block;
+  color: #101c36;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.comparison-selectors select {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #d6d6d6;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #101c36;
+  font-size: 14px;
+}
+
+.comparison-message {
+  background: #f7f5ef;
+  border-left: 4px solid #c5a45b;
+  padding: 20px;
+  margin-bottom: 25px;
+  border-radius: 6px;
+}
+
+.comparison-message h3 {
+  color: #101c36;
+  margin: 0 0 8px;
+}
+
+.comparison-message p {
+  color: #626a78;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.comparison-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.comparison-card {
+  background: #101c36;
+  color: #ffffff;
+  padding: 25px;
+  border-radius: 12px;
+  min-width: 0;
+}
+
+.comparison-card h3 {
+  font-size: 21px;
+  margin: 0 0 7px;
+}
+
+.comparison-card p {
+  color: #d8dce5;
+  font-size: 13px;
+  margin-bottom: 24px;
+}
+
+.comparison-card h2 {
+  color: #c5a45b;
+  font-size: 26px;
+  overflow-wrap: anywhere;
+  margin: 0 0 5px;
+}
+
+.comparison-card small {
+  color: #d8dce5;
+}
+
+.comparison-results h4 {
+  color: #101c36;
+  margin: 30px 0 15px;
+}
+
+.comparison-row {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr;
+  gap: 12px;
+  padding: 15px 8px;
+  border-bottom: 1px solid #ececec;
+  color: #626a78;
+  font-size: 13px;
+}
+
+.comparison-row strong {
+  color: #101c36;
+}
+
+.comparison-row > :not(:first-child) {
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  .comparison-container {
+    padding: 18px;
+  }
+
+  .comparison-selectors,
+  .comparison-columns {
+    grid-template-columns: 1fr;
+  }
+
+  .comparison-row {
+    gap: 6px;
+    font-size: 11px;
+    grid-template-columns: 1.1fr 1fr 1fr;
+  }
+
+  .comparison-card {
+    padding: 20px;
+  }
+}
+
+/* =================================
+   TRUECOST — RECOMMENDATION CARDS
+================================= */
+
+#recommendations {
+  margin-top: 30px;
+}
+
+#recommendations > h3 {
+  color: #101c36;
+  font-size: 23px;
+  margin-bottom: 10px;
+}
+
+#recommendations > p {
+  color: #626a78;
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+
+.recommendation-card {
+  background: #ffffff;
+  border: 1px solid #e5e2da;
+  border-left: 5px solid #c5a45b;
+  border-radius: 12px;
+  padding: 24px;
+  margin: 18px 0;
+  box-shadow: 0 5px 18px rgba(16, 28, 54, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.recommendation-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 9px 24px rgba(16, 28, 54, 0.09);
+}
+
+.recommendation-card h4 {
+  color: #101c36;
+  font-size: 21px;
+  margin: 0 0 18px;
+}
+
+.recommendation-card p {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  color: #626a78;
+  font-size: 14px;
+  line-height: 1.6;
+  padding: 10px 0;
+  border-bottom: 1px solid #eeeeee;
+}
+
+.recommendation-card p strong {
+  color: #101c36;
+  text-align: right;
+}
+
+@media (max-width: 600px) {
+  .recommendation-card {
+    padding: 17px;
+  }
+
+  .recommendation-card p {
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .recommendation-card p strong {
+    text-align: left;
+  }
+}
+
+/* =================================
+   TRUECOST — METHODOLOGY SECTION
+================================= */
+
+.methodology-container {
+  max-width: 950px;
+  margin: 35px auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.methodology-card {
+  background: #ffffff;
+  border: 1px solid #e5e2da;
+  border-radius: 12px;
+  padding: 26px;
+  box-shadow: 0 5px 18px rgba(16, 28, 54, 0.04);
+}
+
+.methodology-card h3 {
+  color: #101c36;
+  font-size: 18px;
+  margin: 0 0 15px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #c5a45b;
+}
+
+.methodology-card p,
+.methodology-card li {
+  color: #626a78;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.methodology-card ul {
+  padding-left: 20px;
+}
+
+.methodology-card li {
+  margin-bottom: 7px;
+}
+
+@media (max-width: 650px) {
+  .methodology-container {
+    grid-template-columns: 1fr;
+  }
+}

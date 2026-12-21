@@ -1,0 +1,484 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TRUECOST | Find a home. Know its real cost.</title>
+
+    <link rel="stylesheet" href="style.css">
+   <link
+  rel="stylesheet"
+  href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+/>
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+    <header class="navbar">
+
+        <a href="#" class="logo">TRUE<span>COST</span></a>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#explore">Explore</a>
+            <a href="#calculator">Calculator</a>
+        </nav>
+
+        <a href="#profile" class="nav-button">Get started</a>
+
+    </header>
+
+
+    <!-- HOMEPAGE -->
+    <main>
+
+        <section class="hero" id="home">
+
+            <div class="hero-content">
+
+                <p class="eyebrow">A NEW PERSPECTIVE ON HOUSING AFFORDABILITY</p>
+
+                <h1>
+                    Find a home.<br>
+                    <span>Know its real cost.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Renting is about more than just the price on a listing.
+                    Discover the true cost of living by comparing rent,
+                    transportation, utilities and initial expenses
+                    across neighbourhoods in Tokyo and Lagos.
+                </p>
+
+                <div class="hero-buttons">
+
+                    <a href="#profile" class="primary-button">
+                        Start comparing →
+                    </a>
+
+                    <a href="#about" class="secondary-button">
+                        Discover TRUECOST
+                    </a>
+
+                </div>
+
+                <div class="hero-note">
+                    TOKYO, JAPAN &nbsp; | &nbsp; LAGOS, NIGERIA
+                </div>
+
+            </div>
+
+
+            <div class="hero-visual">
+
+                <div class="visual-card">
+
+                    <p class="card-label">THE TRUECOST APPROACH</p>
+
+                    <div class="cost-example">
+                        <span>Monthly rent</span>
+                        <strong>01</strong>
+                    </div>
+
+                    <div class="cost-example">
+                        <span>Transportation</span>
+                        <strong>02</strong>
+                    </div>
+
+                    <div class="cost-example">
+                        <span>Utilities</span>
+                        <strong>03</strong>
+                    </div>
+
+                    <div class="cost-example">
+                        <span>Initial expenses</span>
+                        <strong>04</strong>
+                    </div>
+
+                    <div class="card-footer">
+                        LOOK BEYOND THE RENT.
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ABOUT SECTION -->
+        <section class="about-section" id="about">
+
+            <p class="eyebrow">WHY TRUECOST?</p>
+
+            <h2>
+                The price of a home is<br>
+                not always its true cost.
+            </h2>
+
+            <p>
+                A cheaper apartment may be further away from employment,
+                require higher transportation spending or involve
+                substantial upfront payments.
+
+                TRUECOST helps renters consider these hidden expenses
+                before deciding where to live.
+            </p>
+
+        </section>
+
+
+        <!-- CITY SECTION -->      
+        <section id="explore" class="section">
+          <div class="section-heading">
+            <p class="eyebrow">EXPLORE LOCATIONS</p>
+            <h2>Find your next neighbourhood.</h2>
+            <p>
+              Compare rental housing and everyday living costs
+              across Tokyo and Lagos.
+            </p>
+          </div>
+
+          <div id="district-list" class="district-grid">
+            <p>Loading neighbourhoods...</p>
+          </div>
+        </section>
+
+
+<section id="map-section" class="section">
+
+  <div class="section-heading">
+    <p class="eyebrow">EXPLORE THE MAP</p>
+    <h2>Where could you live?</h2>
+    <p>
+      Explore the locations of our eight selected neighbourhoods
+      across Tokyo and Lagos.
+    </p>
+  </div>
+
+  <div class="map-controls">
+    <label for="map-city">Choose a city:</label>
+    <select id="map-city">
+      <option value="Tokyo">Tokyo, Japan</option>
+      <option value="Lagos">Lagos, Nigeria</option>
+    </select>
+  </div>
+
+  <div id="truecost-map"></div>
+
+  <p class="map-note">
+    Map markers show approximate neighbourhood centres.
+    They do not represent individual properties.
+  </p>
+
+</section>
+
+
+
+        <!-- PROFILE SECTION -->
+        
+        <section id="profile" class="section">
+          <div class="section-heading">
+            <p class="eyebrow">YOUR HOUSING PROFILE</p>
+            <h2>What does your ideal home look like?</h2>
+            <p>
+              Tell us a little about your housing preferences.
+              We'll use them to find neighbourhoods worth exploring.
+            </p>
+          </div>
+
+          <div class="profile-container">
+            <form id="profile-form">
+
+            <div class="form-group">
+              <label for="preferred-city">Which city are you exploring?</label>
+              <select id="preferred-city" required>
+                <option value="Tokyo">Tokyo, Japan</option>
+                <option value="Lagos">Lagos, Nigeria</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="monthly-budget">Your monthly housing budget</label>
+              <input
+                type="number"
+                id="monthly-budget"
+                min="1"
+                placeholder="Enter your budget"
+                required
+              >
+              <p id="budget-currency" class="input-hint">
+                Enter your budget in Japanese yen (¥).
+              </p>
+            </div>
+
+            <div class="form-group">
+              <label for="max-commute">Maximum acceptable commute</label>
+              <select id="max-commute" required>
+                <option value="30">30 minutes</option>
+                <option value="45" selected>45 minutes</option>
+                <option value="60">60 minutes</option>
+                <option value="90">90 minutes</option>
+              </select>
+
+<label for="household-type">Who will be living here?</label>
+
+<select id="household-type">
+  <option value="single">One person</option>
+  <option value="couple">Two people</option>
+</select>
+
+<label for="upfront-budget">
+  Maximum available move-in budget
+</label>
+
+<input
+  type="number"
+  id="upfront-budget"
+  placeholder="Enter your maximum upfront budget"
+  min="0"
+/>
+
+            </div>
+
+            <button type="submit" class="primary-button">
+              Find suitable neighbourhoods
+            </button>
+
+          </form>
+
+          <div id="recommendations" class="recommendations">
+            <p>Your neighbourhood recommendations will appear here.</p>
+          </div>
+        </div>
+  </section>
+
+
+
+        <!-- CALCULATOR PLACEHOLDER -->
+        <section class="calculator-section" id="calculator">
+
+            <p class="eyebrow">NEW FEATURE</p>
+
+            <h2>The TRUECOST calculator</h2>
+
+            <p>
+                Compare monthly living expenses, upfront payments
+                and commuting costs across our selected districts.
+            </p>
+
+        </section>
+
+    </main>
+<!-- COST CALCULATOR -->
+<section id="calculator" class="section">
+
+  <div class="section-heading">
+    <p class="eyebrow">UNDERSTAND THE NUMBERS</p>
+    <h2>Calculate your TRUECOST</h2>
+    <p>
+      Discover how much it would cost to live in
+      your chosen neighbourhood.
+    </p>
+  </div>
+
+  <div class="calculator-container">
+
+    <label for="calculator-district">
+      Choose a neighbourhood:
+    </label>
+
+    <select id="calculator-district">
+      <option value="">Select a district</option>
+    </select>
+
+    <div id="calculator-results">
+      <p>Select a neighbourhood to calculate its costs.</p>
+    </div>
+
+  </div>
+
+</section>
+<!-- DISTRICT COMPARISON -->
+<section id="comparison" class="section">
+
+  <div class="section-heading">
+    <p class="eyebrow">MAKE AN INFORMED CHOICE</p>
+    <h2>Compare neighbourhoods</h2>
+    <p>
+      Compare the costs and practical considerations
+      of two selected neighbourhoods.
+    </p>
+  </div>
+
+  <div class="comparison-container">
+
+    <div class="comparison-selectors">
+
+      <div>
+        <label for="compare-district-one">
+          First neighbourhood
+        </label>
+        <select id="compare-district-one">
+          <option value="">Choose a district</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="compare-district-two">
+          Second neighbourhood
+        </label>
+        <select id="compare-district-two">
+          <option value="">Choose a district</option>
+        </select>
+      </div>
+
+    </div>
+
+    <div id="comparison-results">
+      <p>Select two neighbourhoods to compare them.</p>
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- METHODOLOGY AND SOURCES -->
+<section id="methodology" class="section">
+
+  <div class="section-heading">
+    <p class="eyebrow">BEHIND THE NUMBERS</p>
+    <h2>Methodology &amp; sources</h2>
+    <p>
+      Understanding how TRUECOST estimates housing affordability
+      across Tokyo and Lagos.
+    </p>
+  </div>
+
+  <div class="methodology-container">
+
+    <div class="methodology-card">
+      <h3>01. Research approach</h3>
+      <p>
+        TRUECOST compares selected neighbourhoods in Tokyo,
+        Japan, and Lagos, Nigeria. It considers monthly rent,
+        transport, utilities, other recurring expenses,
+        commute time and initial move-in cash.
+      </p>
+    </div>
+
+    <div class="methodology-card">
+      <h3>02. Data sources</h3>
+      
+<p>
+  The project uses published statistical and
+  residential-market information alongside
+  clearly identified planning assumptions.
+</p>
+
+<ul>
+  <li>
+    <strong>Tokyo:</strong>
+    <a href="https://www.e-stat.go.jp/en/stat-search/database?statdisp_id=0004021543"
+       target="_blank" rel="noopener noreferrer">
+      Japan 2023 Housing and Land Survey — private rental
+      housing by rent and floor area.
+    </a>
+  </li>
+
+  <li>
+    <strong>Lagos:</strong>
+    <a href="https://guardian.ng/life/lagos-one-bedroom-rents-reach-%E2%82%A620-9m-in-2025-report/"
+       target="_blank" rel="noopener noreferrer">
+      The Guardian's coverage of the Edala Development
+      Lagos Residential Market Report 2025.
+    </a>
+  </li>
+
+  <li>
+    <strong>Additional expenses:</strong>
+    Transport, utilities and other costs are
+    illustrative planning assumptions.
+  </li>
+
+  <li>
+    <strong>Move-in costs:</strong>
+    Deposit, advance rent and fee assumptions are
+    estimates, not universal rental requirements.
+  </li>
+</ul>
+
+    </div>
+
+    <div class="methodology-card">
+      <h3>03. Cost calculations</h3>
+      <p>
+        Monthly living cost is calculated by adding rent,
+        transport, utilities and other recurring expenses.
+      </p>
+      <p>
+        Initial move-in cash is estimated separately using
+        the deposit, advance rent, fees and additional
+        move-in expenses specified in the dataset.
+      </p>
+    </div>
+
+    <div class="methodology-card">
+      <h3>04. Assumptions</h3>
+      <p>
+        Some expenses, commute times, property characteristics
+        and rental entry costs are illustrative estimates.
+        They are not verified quotations for individual homes.
+      </p>
+    </div>
+
+    <div class="methodology-card">
+      <h3>05. Limitations</h3>
+      <ul>
+        <li>The dataset covers eight selected neighbourhoods only.</li>
+        <li>Actual rental prices vary by property and location.</li>
+        <li>Utility expenses can fluctuate considerably.</li>
+        <li>Commute times depend on destination and time of day.</li>
+        <li>Currency exchange rates can change.</li>
+        <li>Household suitability is indicative, not a verified occupancy assessment.</li>
+      </ul>
+    </div>
+
+    <div class="methodology-card">
+      <h3>06. Responsible interpretation</h3>
+      <p>
+        TRUECOST is an educational affordability comparison
+        tool. Its estimates should not be treated as live
+        rental listings, financial quotations or guarantees
+        of housing availability.
+      </p>
+    </div>
+
+  </div>
+
+</section>
+
+    <!-- FOOTER -->
+    <footer>
+
+        <a href="#home" class="logo">TRUE<span>COST</span></a>
+
+        <p>Find a home. Know its real cost.</p>
+
+        <p class="footer-small">
+            An educational housing affordability project
+            comparing Tokyo and Lagos.
+        </p>
+    </footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="districts.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
