@@ -911,3 +911,64 @@ footer .logo {
     grid-template-columns: 1fr;
   }
 }
+
+/* =====================================
+   TRUECOST — GLOBAL LAYOUT REFINEMENT
+   ===================================== */
+
+/* Consistent page sizing */
+* {
+    box-sizing: border-box;
+}
+
+/* Prevent content from touching screen edges */
+body {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+
+/* Consistent width and alignment for main sections */
+section {
+    width: calc(100% - 64px);
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 32px;
+    padding-right: 32px;
+}
+
+/* Keep headings aligned consistently */
+section h1,
+section h2,
+section h3 {
+    text-align: left;
+}
+
+/* Give sections consistent vertical spacing */
+.section {
+    margin-top: 48px;
+    margin-bottom: 48px;
+}
+
+/* Subtle borders and rounded corners for content cards */
+.district-card,
+.methodology-card,
+.recommendation-card {
+    border: 1px solid #e5e5e5;
+    border-radius: 12px;
+}
+
+/* Mobile adjustments */
+@media (max-width: 768px) {
+    section {
+        width: calc(100% - 24px);
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .section {
+        margin-top: 32px;
+        margin-bottom: 32px;
+    }
+}
